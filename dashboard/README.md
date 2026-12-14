@@ -6,7 +6,7 @@ Android is out. This is not a medical device.
 
 ## Use without the board
 
-Open `index.html` in any modern browser (or serve the folder). Replay is the 20 OpenOximetry windows in `replay_windows.js` (built from `outputs/openox_tinykan_explanation_rubric_sample.csv` by `node build_replay.js`). Click a row. Score is `firmware_probability` against 0.50. The window id is the rubric file name, not this page's decision. Replay is not live and has no infrared trace, HR, or Confirmed flag.
+Open `index.html` in any modern browser (or serve the folder). By default, the public repository ships **20 synthetic demonstration windows** in `replay_windows.js` (zero OpenOximetry or patient data) so the offline UI, survey demo, and unit tests work without redistributing PhysioNet Restricted Health Data License derivatives. Credentialed OpenOximetry researchers can regenerate local replay rows from `outputs/openox_tinykan_explanation_rubric_sample.csv` via `node dashboard/build_replay.js` (do not commit or redistribute OpenOximetry-derived rows). Click a row to inspect it. Score is `firmware_probability` against 0.50. Replay is not live and has no infrared trace, HR, or Confirmed flag.
 
 ## Explanation withheld (operator page)
 
@@ -18,7 +18,7 @@ Each shown bar also has a one-line caption (`measuresFor`) saying what that feat
 
 ## Live Bluetooth
 
-The current sensor firmware advertises `OxygenRiskDemo`. Do not flash a parity or timing image for a demo — those builds have no BLE.
+Live sensor images (such as `nano33ble_ekan_f1a`) advertise `OxygenRiskDemo`. Note that USB parity and timing diagnostic builds disable BLE; use a live sensor image for Web Bluetooth.
 
 1. Chrome or Edge (desktop or Android). Safari/Firefox have no Web Bluetooth.
 2. Windows Bluetooth on. Allow the browser prompt.
@@ -50,9 +50,9 @@ It serves the dashboard at `/` and the survey at `/survey` on `127.0.0.1:8000`. 
 - **Pilot (default).** Responses go to `data/survey/pilot.jsonl` and the page shows a Pilot banner. Use this for test runs.
 - **Live.** `SURVEY_MODE=live` writes `data/survey/responses.jsonl`. It refuses to start without an ethics basis, and exactly one must be set:
   - `SURVEY_ETHICS_REF`: an approval or exemption reference, shown on the information sheet.
-  - `SURVEY_ETHICS_BASIS=supervisor`: no reference. The sheet shows the fixed `SUPERVISOR_ETHICS_NOTE` from `server.js`, which gives Sheena's advice of 18 Sep 2026 and says no ethics committee reviewed the survey. This is the basis Jason chose on 2 Nov 2026 (ADR-0009).
+  - `SURVEY_ETHICS_BASIS=supervisor`: uses the fixed `SUPERVISOR_ETHICS_NOTE` in `server.js` (documenting supervisor guidance and stating that no ethics committee reviewed the survey; see [ADR-0009](../docs/adr/0009-survey-live-on-supervisor-advice.md)).
 
-  Each record stores `ethics_basis`. Progress Report §3.6.2 commits to ethics approval before human testing, so the final report has to say which basis the survey used.
+  Each record stores `ethics_basis`.
 
 ```powershell
 $env:SURVEY_MODE = "live"; $env:SURVEY_ETHICS_BASIS = "supervisor"; node dashboard/server.js
@@ -69,25 +69,11 @@ node dashboard/summarize_survey.js          # live responses
 node dashboard/summarize_survey.js --pilot  # pilot responses
 ```
 
-### Cloudflare Tunnel
+### Optional Remote Hosting (Cloudflare Tunnel)
 
-Add a public hostname to the existing tunnel (Zero Trust → Networks → Tunnels → your tunnel → Public Hostname): for example `survey.<domain>`, service type HTTP, URL `localhost:8000` if cloudflared runs on the same machine as `server.js`, otherwise `<that machine's LAN IP>:8000` with `HOST=0.0.0.0`. Send respondents `https://survey.<domain>/survey`. Do not put Cloudflare Access in front of it. The machine must stay awake while the survey is open.
+To expose `/survey` remotely without cloud storage, add a public hostname to a Cloudflare Tunnel pointing to `http://localhost:8000` (if `cloudflared` runs on the same host as `server.js`, or `<LAN IP>:8000` with `HOST=0.0.0.0`), without Cloudflare Access in front of it.
 
-### Current deployment (13 Oct 2026)
-
-- Host: a separate always-on Windows machine on the author's LAN, managed over SSH with key authentication.
-- Public URL: `https://survey.<domain>/survey` (Cloudflared Windows service, remote-managed ingress to `http://localhost:8000`).
-- `C:\tinykan-survey\`: `node\` (portable Node 24 LTS, SHA-256 checked), `app\dashboard\` (copy of this folder), `data\survey\` (JSONL), `logs\server.log`, `run.cmd` (env and restart loop).
-- Scheduled task `TinyKAN Survey`: at startup, as SYSTEM, no time limit. Sleep on AC is off.
-- Mode: **pilot**. `pilot.jsonl` holds one setup check (open answer "setup check via tunnel (Hermes)"). On 2 Nov 2026 Jason decided to go live on the supervisor basis (ADR-0009). The switch has not been made: the host was offline that day (no SSH or ping; public URL 530).
-- Go live:
-  1. Copy the current `dashboard/` served files and `server.js` into `C:\tinykan-survey\app\dashboard\`. The host copy predates the supervisor basis.
-  2. In `C:\tinykan-survey\run.cmd`, set `SURVEY_MODE=live` and `SURVEY_ETHICS_BASIS=supervisor`, and do not set `SURVEY_ETHICS_REF`.
-  3. Run `C:\tinykan-survey\restart.cmd` from an elevated prompt (or over SSH). Killing only `node.exe` keeps the old settings, because `run.cmd` reads its `set` lines once.
-  4. Check that `https://survey.<domain>/api/survey/config` returns `mode: live` and the ethics note.
-- Update code: copy changed files into `C:\tinykan-survey\app\dashboard\` and kill `C:\tinykan-survey\node\node.exe`; the loop restarts it within 10 s.
-
-Caveats for the write-up: remote respondents see replay only (no board), and the rubric's 6-point scores were given to the host CSV sentence, not to the dashboard sentence shown here, so compare survey ratings with the rubric by quadrant, not window by window.
+Note on interpreting survey results: remote respondents see offline replay only (no live sensor), and the earlier offline rubric's 6-point scores were applied to the host CSV sentence rather than the dashboard wording shown here, so survey ratings are compared with the rubric by quadrant rather than window by window.
 
 ## Files
 
@@ -98,8 +84,8 @@ Caveats for the write-up: remote respondents see replay only (no board), and the
 | `dashboard_core.js` | Parse packet + explanation sentence |
 | `app.js` | BLE, replay, DOM |
 | `dashboard_view.js` | Score track and driver bars, shared by dashboard and survey |
-| `replay_windows.js` | 20 OpenOximetry windows (generated) |
-| `build_replay.js` | Regenerates `replay_windows.js` from the CSV |
+| `replay_windows.js` | 20 synthetic demonstration windows (no OpenOximetry data) |
+| `build_replay.js` | Optional local generator from restricted OpenOximetry rubric CSV |
 | `test_dashboard_core.js` | `node test_dashboard_core.js` |
 | `test_dashboard_view.js` | `node test_dashboard_view.js` |
 | `survey.html`, `survey.css`, `survey.js` | Survey page |

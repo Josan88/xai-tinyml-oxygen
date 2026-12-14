@@ -27,7 +27,7 @@
   <main id="main">
     <!-- How to read, three short steps. Which set shows depends on the mode. -->
     <ol class="howto howto-replay" aria-label="How to read this page">
-      <li><b>No sensor connected.</b> Showing 20 saved OpenOximetry windows; pick one on the track. Press Connect for live.</li>
+      <li><b>No sensor connected.</b> Showing 20 synthetic demo windows; pick one on the track. Press Connect for live.</li>
       <li><b>0.50 is the flag line.</b> At or above it, the model flags the window.</li>
       <li><b>Orange raises the score, blue lowers it.</b></li>
     </ol>
@@ -37,8 +37,8 @@
       <li><b>The score is not an oxygen reading.</b></li>
     </ol>
 
-    <!-- Recorded OpenOximetry windows. No sensor data exists for these rows. -->
-    <section class="view" id="replayView" aria-label="Recorded windows">
+    <!-- Synthetic demonstration windows (or locally regenerated replay rows). No live sensor data exists for these rows. -->
+    <section class="view" id="replayView" aria-label="Demo windows">
       <div class="face replay-face">
         <div class="cell c-score">
           <div class="cell-head">
@@ -49,7 +49,7 @@
               <button type="button" id="nextBtn" aria-label="Next window">&#8250;</button>
             </div>
           </div>
-          <p class="src">Saved OpenOximetry window, not the live finger</p>
+          <p class="src">Synthetic demo window, not the live finger</p>
           <div class="readout" id="replayScore">
             <div class="readout-row">
               <span class="readout-num" data-role="num">—</span>
@@ -64,7 +64,7 @@
         <div class="cell c-guide" id="replayGuide">
           <div class="cell-head">
             <h2>What this result means</h2>
-            <span class="tag">Saved recording</span>
+            <span class="tag">Synthetic demo</span>
           </div>
           <div class="guide" data-role="card" data-level="off">
             <div class="guide-head">
@@ -80,14 +80,14 @@
           </div>
           <div class="guide-key">
             <span class="label">All results</span>
-            <span class="meta">only green and yellow occur in saved windows</span>
+            <span class="meta">only green and yellow occur in demo windows</span>
           </div>
           <ol class="guide-legend" data-role="legend" aria-label="All results. The current one is marked."></ol>
         </div>
 
         <div class="cell c-strip">
           <div class="cell-head">
-            <h2>Recorded windows</h2>
+            <h2>Demo windows</h2>
             <span class="meta" id="windowCount"></span>
             <div class="seg" role="group" aria-label="Order">
               <button type="button" id="orderFile" aria-pressed="true">File order</button>

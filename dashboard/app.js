@@ -108,10 +108,11 @@ function renderGuide(view, g) {
 }
 
 // ---------------------------------------------------------------------------
-// Replay: the 20 OpenOximetry rubric rows in replay_windows.js. The id is the
-// rubric sample name, not this page's decision. The on-screen decision is the
-// firmware score against 0.50. The rows are not consecutive windows, so replay
-// never shows a Confirmed flag (replayState gets no previous candidate).
+// Replay: 20 synthetic demo windows in replay_windows.js (or locally regenerated
+// rows from build_replay.js). The id is the sample label, not this page's decision.
+// The on-screen decision is the firmware score against 0.50. The rows are not
+// consecutive windows, so replay never shows a Confirmed flag (replayState gets
+// no previous candidate).
 
 const windowList = byId('windowList');
 const windowCount = byId('windowCount');
