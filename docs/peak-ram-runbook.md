@@ -15,8 +15,8 @@ Each probe archive's `README.md` gives the image's region table, the probe-vs-li
 ## 0. Pre-flight
 
 ```bash
-cd /d/fyrp-xai-tinyml
-PY=/c/Python314/python.exe                  # numpy, pandas, pyserial
+# Run from the repository root
+PY="python"                                 # Python >= 3.11 with numpy, pandas, pyserial
 BOSSAC=~/.platformio/packages/tool-bossac-nordicnrf52/bossac.exe
 DAY=$(date +%Y%m%d)
 RUN=outputs/peak-ram-board-$DAY             # fresh directory for this session

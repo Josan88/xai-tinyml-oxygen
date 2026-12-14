@@ -20,7 +20,7 @@ Both timing images passed every build-log and ELF disassembly check before flash
 
 ## Integrated pipeline replay (`replay_edge_kan_board.py pipeline --fpu`, COM8)
 
-Pre-registration SHA-256 recorded in the run: `c989aeedad475aa58957215dbc7c0f54d2d65aecd72b4aa42f39a2a595c55449` (for public release, `docs/module8-review-fpu-plan.md` replaces the author's local Python interpreter path with `PY="python"`).
+Pre-registration SHA-256 recorded in the run: `c989aeedad475aa58957215dbc7c0f54d2d65aecd72b4aa42f39a2a595c55449` (for public release, `docs/module8-review-fpu-plan.md` replaces the author's local repository and Python interpreter paths with portable equivalents).
 
 - **Functional gate: pass, 1,243 of 1,243 decisions.** Zero failures across all seven checks (`meta`, `features`, `probability`, `states`, `top3_order`, `top3_deltas`, `valid`), with `0` timed decisions failed. Board counts: `642` candidates and `308` confirmed; maximum host probability error `5.66e-7` (`5.662e-7`); top-3 set and order identical to the host on every decision.
 - **Comparison against the 12 Nov soft-float board run (`board-pipeline-20261112`):** `506` of `1,243` probabilities are bit-identical; maximum `|ΔP|` is `5.96e-7` (`5.960e-7`); **0** candidate-flag differences at 0.50; **0** confirmed-state differences; **0** top-3 differences.

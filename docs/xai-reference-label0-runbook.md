@@ -34,8 +34,8 @@ There is no timing job. The decision's op count is unchanged: the same 1 + 16 fo
 ## 0. Pre-flight
 
 ```bash
-cd /d/fyrp-xai-tinyml
-PY=/c/Python314/python.exe                     # numpy, scipy, pandas, pyserial
+# Run from the repository root
+PY="python"                                    # Python >= 3.11 with numpy, scipy, pandas, pyserial
 BOSSAC="$USERPROFILE/.platformio/packages/tool-bossac-nordicnrf52/bossac.exe"
 DAY=$(date +%Y%m%d)
 "$PY" -c "import numpy, scipy, pandas, serial"

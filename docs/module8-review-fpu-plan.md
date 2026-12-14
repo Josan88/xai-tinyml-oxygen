@@ -57,7 +57,7 @@ nothing else.
 ## Runbook (Git Bash, from the repo root; same flashing procedure as docs/v2-flash-runbook.md)
 
 ```bash
-cd /d/fyrp-xai-tinyml
+# Run from the repository root
 export PLATFORMIO_CORE_DIR=~/.platformio           # avoids a platform reinstall
 PIO=~/.platformio/penv/Scripts/pio.exe
 PY="python"   # Python >= 3.11 with numpy, scipy, pandas, pyserial

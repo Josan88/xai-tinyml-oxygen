@@ -25,7 +25,7 @@ Run the jobs in the order (a), (b), (c), (d). Jobs (a) and (b) check the arithme
 ## 0. Pre-flight
 
 ```bash
-cd /d/fyrp-xai-tinyml
+# Run from the repository root
 PY="python"   # numpy, scipy, pandas, pyserial
 BOSSAC=~/.platformio/packages/tool-bossac-nordicnrf52/bossac.exe
 DAY=$(date +%Y%m%d)
