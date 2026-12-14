@@ -8,36 +8,45 @@ __pycache__/
 venv/
 env/
 
-# Tooling caches
+# Tooling & test caches
 .pytest_cache/
 .pytest_tmp/
 .mypy_cache/
 .ruff_cache/
 .coverage
 htmlcov/
+node_modules/
 
 # Jupyter
 .ipynb_checkpoints/
 
-# Build artifacts
+# Build & firmware artifacts
 dist/
 build/
 *.egg-info/
+*.obj
+*.exe
+.pio/
+firmware/**/.pio/
 
-# Project outputs and local data snapshots
+# Project outputs, datasets, and secrets (never commit)
 outputs/*
 !outputs/assessment_evidence_summary.md
 !outputs/ieee-paper-figures-*/
 data/
-.worktrees/
+.env
 
-# OS/editor noise
+# Third-party local reproduction workspace
+TinyKAN/
+
+# Local AI agent, worktree, editor, and OS metadata
+.claude/
+.impeccable/
+.agents/
+.hermes/
+.lead/
+CLAUDE.md
+.worktrees/
+.vscode/
 .DS_Store
 Thumbs.db
-.vscode/
-TinyKAN/
-# Datasets and local artefacts (never commit)
-.env
-*.obj
-*.exe
-TinyKAN/

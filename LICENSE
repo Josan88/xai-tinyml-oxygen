@@ -23,3 +23,6 @@ SOFTWARE.
 ---
 Documentation (docs/, *.md), figures, and the result files under outputs/
 are licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+
+Vendored third-party files remain under their respective copyright notices and
+licences; see THIRD_PARTY_NOTICES.md.
